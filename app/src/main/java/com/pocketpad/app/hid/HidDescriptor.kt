@@ -6,8 +6,8 @@ package com.pocketpad.app.hid
  * Layout of report ID 1 (9 data bytes):
  *   bytes 0-1  : 16 buttons (bit 0 = button 1)
  *   byte  2    : hat switch in the low nibble (8 = neutral), 4 bits padding
- *   bytes 3-6  : X, Y, Z, Rz (left stick, right stick) each 0..255
- *   bytes 7-8  : Brake, Accelerator (left and right triggers) each 0..255
+ *   bytes 3-6  : X, Y, Z, Rx (left stick, right stick) each 0..255
+ *   bytes 7-8  : Ry, Rz (left and right triggers) each 0..255
  */
 object HidDescriptor {
     val GAMEPAD: ByteArray = bytes(
@@ -40,18 +40,17 @@ object HidDescriptor {
         0x95, 0x01,             //   Report Count (1)
         0x81, 0x03,             //   Input (Const, Var, Abs) padding
         0x05, 0x01,             //   Usage Page (Generic Desktop)
-        0x09, 0x30,             //   Usage (X)
-        0x09, 0x31,             //   Usage (Y)
-        0x09, 0x32,             //   Usage (Z)
-        0x09, 0x35,             //   Usage (Rz)
+        0x09, 0x30,             //   Usage (X)  - LS horizontal
+        0x09, 0x31,             //   Usage (Y)  - LS vertical
+        0x09, 0x32,             //   Usage (Z)  - RS horizontal
+        0x09, 0x33,             //   Usage (Rx) - RS vertical
         0x15, 0x00,             //   Logical Minimum (0)
         0x26, 0xFF, 0x00,       //   Logical Maximum (255)
         0x75, 0x08,             //   Report Size (8)
         0x95, 0x04,             //   Report Count (4)
         0x81, 0x02,             //   Input (Data, Var, Abs)
-        0x05, 0x02,             //   Usage Page (Simulation Controls)
-        0x09, 0xC5,             //   Usage (Brake - L2)
-        0x09, 0xC4,             //   Usage (Accelerator - R2)
+        0x09, 0x34,             //   Usage (Ry) - LT
+        0x09, 0x35,             //   Usage (Rz) - RT
         0x15, 0x00,             //   Logical Minimum (0)
         0x26, 0xFF, 0x00,       //   Logical Maximum (255)
         0x75, 0x08,             //   Report Size (8)
